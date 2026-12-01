@@ -1,5 +1,13 @@
 # 流域生物多様性カタログ（ryuiki-biodiv）
 
+> **2026-12-01 方針変更：このリポジトリでは新しい開発をしません。**
+> 本家 [yu23ki14/ryuiki-opendata#37](https://github.com/yu23ki14/ryuiki-opendata/issues/37) の返事により、生物データの決まりごとは本家の手引きと `pkgs/catalog-factory` に、小さな PR で直接足すことになりました。下書きの束での受け渡し、`bio_` の extras、Python の検査（`pkgs/bio-rules`）は使いません。
+> - 分類群・記録の性質・期間・位置の細かさ・希少種の扱いは、extras ではなく説明（`notes`）に書く（手引きで求める）
+> - `mesh-overlap` は本家の `tag_watersheds` に足す
+> - GBIF の出現記録は本家の #32 に一本化する（このリポジトリの #6 は閉じた）
+>
+> ここにある文書（`docs/`、`sources/sources.yaml`）は調査の記録として残します。
+
 生物の出現記録・環境DNA・植生などの生物多様性データを、**「どの流域の、どの分類群のデータか」で引けるようにする**ためのリポジトリです。
 
 [流域オープンデータカタログ（ryuiki-opendata）](https://github.com/yu23ki14/ryuiki-opendata) と**後で統合する前提で、別リポジトリとして先に作ります**。流域ID・カタログ（KUKAN）・登録の流れは ryuiki-opendata のものをそのまま使い、このリポジトリは生物多様性に固有の部分だけを受け持ちます。
