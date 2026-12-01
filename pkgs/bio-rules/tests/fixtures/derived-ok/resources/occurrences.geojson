@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [139.36, 35.45] },
+      "properties": { "taxonKey": "9000001", "scientificName": "Synthetica communis", "license": "CC0_1_0", "coordinateUncertaintyInMeters": 30 }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [139.37, 35.46] },
+      "properties": { "taxonKey": "9000002", "scientificName": "Synthetica vulgaris", "license": "CC_BY_4_0", "coordinateUncertaintyInMeters": 100 }
+    }
+  ]
+}

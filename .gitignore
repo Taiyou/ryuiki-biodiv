@@ -1,0 +1,31 @@
+**/.DS_Store
+node_modules
+.claude/worktrees/
+.claude/settings.local.json
+
+# Secrets / env
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+
+# Python (uv)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Source data and build outputs (same policy as ryuiki-opendata):
+# raw inputs and draft bundles never enter git.
+**/data/raw
+**/out/
+*.tif
+*.tiff
+*.pmtiles
+*.parquet
+**/dist/
+
+# Local preview config (absolute paths to a local ryuiki-opendata checkout)
+.claude/launch.json

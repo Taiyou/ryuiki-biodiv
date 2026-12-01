@@ -1,0 +1,15 @@
+{
+  "name": "ryuiki-biodiv",
+  "version": "0.0.0",
+  "private": true,
+  "description": "流域生物多様性カタログ — ryuiki-opendata に統合する前提の生物多様性レイヤー",
+  "license": "MPL-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "verify": "scripts/verify.sh",
+    "bio-rules": "pnpm --filter @ryuiki-bio/bio-rules"
+  },
+  "packageManager": "pnpm@10.15.0"
+}

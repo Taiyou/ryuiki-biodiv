@@ -1,0 +1,37 @@
+# Biodiversity rules as data. The logic in validate.py stays thin so it can be
+# ported to ryuiki-opendata's TypeScript validate_draft at merge time.
+# Changing a value here is a policy change: say so in the PR's data/licence line.
+
+# Limits copied from ryuiki-opendata docs/catalog-factory-plan.md (KUKAN limits).
+max_file_bytes: 104857600 # 100 MB
+max_geojson_bytes: 33554432 # 32 MB, largest GeoJSON KUKAN shows on a map
+
+# Per-record licences we may redistribute as CC BY 4.0 derived data.
+# Spelled as GBIF writes them in occurrence downloads.
+allowed_record_licenses:
+  - CC0_1_0
+  - CC_BY_4_0
+
+# Location precisions at which a sensitive species must not appear as-is.
+fine_precisions:
+  - point
+  - mesh-1km
+  - site
+
+# A sensitive record may stay only if its coordinate uncertainty is at least
+# this many metres (i.e. generalised to roughly a 10 km mesh or coarser).
+# The default (remove vs generalise, and this threshold) is a human decision:
+# docs/issues.md "人が先に決めること".
+sensitive_min_uncertainty_m: 10000
+
+# Text that must appear in extras.credit when watershed_tagging is "clip"
+# (the watershed polygons' source; ryuiki-opendata rule).
+clip_credit_must_mention:
+  - J-FlwDir
+
+# Columns read from data resources (Darwin Core terms).
+columns:
+  taxon_key: taxonKey
+  scientific_name: scientificName
+  license: license
+  uncertainty: coordinateUncertaintyInMeters

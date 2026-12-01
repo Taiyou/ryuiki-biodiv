@@ -1,0 +1,13 @@
+{
+  "name": "@ryuiki-bio/bio-rules",
+  "version": "0.1.0",
+  "private": true,
+  "description": "下書きの束（draft bundle）を、スキーマと生物データの決まりごとで検査する",
+  "license": "MPL-2.0",
+  "scripts": {
+    "validate": "uv run python -m bio_rules validate --registry ../../sources/sources.yaml --upstream ../../upstream.json",
+    "test": "uv run pytest",
+    "lint": "uv run ruff check . && uv run ruff format --check .",
+    "verify": "uv run ruff check . && uv run ruff format --check . && uv run pytest"
+  }
+}

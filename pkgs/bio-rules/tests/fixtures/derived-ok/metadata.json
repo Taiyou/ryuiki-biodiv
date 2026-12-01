@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.1",
+  "name": "ws-bio-gbif-sagami-test",
+  "title": "相模川流域の出現記録（テスト）",
+  "notes": "テスト用の合成データ。GBIF.org の出現記録を加工して作成。流域は J-FlwDir（東京大学・京都大学。国土地理院 基盤地図情報をもとに作成）を加工して作成",
+  "extras": {
+    "watershed_ids": ["830307", "830307-3"],
+    "watershed_id_version": "v0",
+    "watershed_tagging": "clip",
+    "clip_geometry": "watersheds-japan-v0-2026-12-01",
+    "source_url": "https://www.gbif.org/",
+    "source_license": "CC0 1.0 / CC BY 4.0（記録ごと）",
+    "credit": "GBIF.org の出現記録を加工して作成。流域は J-FlwDir（東京大学・京都大学。国土地理院 基盤地図情報をもとに作成）を加工して作成",
+    "derived_from": "https://doi.org/10.15468/dl.example",
+    "retrieved_at": "2026-12-01T18:00:00+09:00",
+    "factory": "ryuiki-biodiv/0.1.0",
+    "bio_source_id": "gbif",
+    "bio_distribution": "derived",
+    "bio_taxon_keys": ["1", "44", "204"],
+    "bio_taxon_backbone": "gbif-backbone@test",
+    "bio_basis_of_record": ["HUMAN_OBSERVATION"],
+    "bio_sampling_protocol": ["unknown"],
+    "bio_event_date_range": "2000-01-01/2025-12-31",
+    "bio_location_precision": "point",
+    "bio_sensitive_handling": "none-found",
+    "bio_record_licenses": ["CC0_1_0", "CC_BY_4_0"]
+  },
+  "resources": [
+    { "path": "resources/occurrences.geojson", "role": "data", "format": "geojson" },
+    { "path": "process/README.md", "role": "process-record", "format": "md" }
+  ]
+}

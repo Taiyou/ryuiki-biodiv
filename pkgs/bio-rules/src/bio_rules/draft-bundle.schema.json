@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ryuiki-biodiv/schemas/draft-bundle/0.1",
+  "title": "Draft bundle metadata (metadata.json)",
+  "description": "Metadata for one KUKAN draft, produced locally before integration with ryuiki-opendata. Upstream extras keep the meaning defined in ryuiki-opendata docs/catalog-factory-plan.md; keys added here start with bio_ (docs/integration-contract.md).",
+  "type": "object",
+  "required": ["schema_version", "name", "title", "notes", "extras", "resources"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "name": {
+      "type": "string",
+      "pattern": "^ws-bio-[a-z0-9._-]+$",
+      "maxLength": 100
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "notes": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Description shown in KUKAN. Must contain the same credit text as extras.credit (ryuiki-opendata rule)."
+    },
+    "extras": { "$ref": "#/$defs/extras" },
+    "resources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/resource" }
+    }
+  },
+  "$defs": {
+    "stringArray": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "resource": {
+      "type": "object",
+      "required": ["path", "role", "format"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(resources|process)/[^/].*$",
+          "description": "Relative to the bundle directory. Data under resources/, process records under process/."
+        },
+        "role": { "enum": ["data", "process-record"] },
+        "format": { "enum": ["geojson", "csv", "json", "md", "py", "ipynb", "sql", "sh"] },
+        "description": { "type": "string" }
+      }
+    },
+    "extras": {
+      "type": "object",
+      "required": [
+        "source_url",
+        "source_license",
+        "credit",
+        "retrieved_at",
+        "watershed_tagging",
+        "factory",
+        "bio_source_id",
+        "bio_distribution",
+        "bio_taxon_keys",
+        "bio_taxon_backbone",
+        "bio_basis_of_record",
+        "bio_sampling_protocol",
+        "bio_event_date_range",
+        "bio_location_precision",
+        "bio_sensitive_handling"
+      ],
+      "propertyNames": {
+        "anyOf": [
+          {
+            "enum": [
+              "watershed_ids",
+              "watershed_id_version",
+              "watershed_tagging",
+              "clip_geometry",
+              "source_url",
+              "source_license",
+              "credit",
+              "derived_from",
+              "retrieved_at",
+              "factory"
+            ]
+          },
+          { "pattern": "^bio_[a-z0-9_]+$" }
+        ]
+      },
+      "properties": {
+        "watershed_ids": {
+          "$ref": "#/$defs/stringArray",
+          "description": "Own and ancestor watershed IDs from the pinned ryuiki-opendata release. Never parsed."
+        },
+        "watershed_id_version": { "type": "string" },
+        "watershed_tagging": { "enum": ["clip", "point", "admin-overlap", "mesh-overlap"] },
+        "clip_geometry": { "type": "string" },
+        "source_url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "source_license": { "type": "string", "minLength": 1 },
+        "credit": { "type": "string", "minLength": 1 },
+        "derived_from": { "type": "string" },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]+)?)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "factory": { "type": "string", "pattern": "^ryuiki-biodiv/" },
+        "bio_source_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "bio_distribution": { "enum": ["derived", "link-only"] },
+        "bio_taxon_keys": {
+          "$ref": "#/$defs/stringArray",
+          "description": "GBIF taxon keys from kingdom to family, ancestors included.",
+          "items": { "type": "string", "pattern": "^[0-9]+$" }
+        },
+        "bio_taxon_backbone": { "type": "string", "pattern": "^[a-z0-9-]+@.+$" },
+        "bio_basis_of_record": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "HUMAN_OBSERVATION",
+              "MACHINE_OBSERVATION",
+              "PRESERVED_SPECIMEN",
+              "LIVING_SPECIMEN",
+              "FOSSIL_SPECIMEN",
+              "MATERIAL_SAMPLE",
+              "MATERIAL_CITATION",
+              "OCCURRENCE",
+              "OBSERVATION",
+              "UNKNOWN"
+            ]
+          }
+        },
+        "bio_sampling_protocol": { "$ref": "#/$defs/stringArray", "minItems": 1 },
+        "bio_event_date_range": {
+          "type": "string",
+          "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?/[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+        },
+        "bio_location_precision": { "enum": ["point", "mesh-1km", "mesh-10km", "site", "admin", "none"] },
+        "bio_sensitive_handling": { "enum": ["none-found", "removed", "generalized", "withheld-by-source"] },
+        "bio_record_licenses": {
+          "$ref": "#/$defs/stringArray",
+          "items": { "type": "string", "pattern": "^[A-Z0-9_]+$" }
+        },
+        "bio_mesh_datum": { "enum": ["JGD2011", "JGD2000", "Tokyo"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "watershed_tagging": { "const": "mesh-overlap" } } },
+          "then": { "required": ["bio_mesh_datum"] }
+        },
+        {
+          "if": { "properties": { "watershed_tagging": { "const": "clip" } } },
+          "then": { "required": ["clip_geometry"] }
+        },
+        {
+          "if": { "required": ["watershed_ids"] },
+          "then": { "required": ["watershed_id_version"] }
+        }
+      ]
+    }
+  }
+}

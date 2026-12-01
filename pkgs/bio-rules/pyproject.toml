@@ -1,0 +1,29 @@
+[project]
+name = "bio-rules"
+version = "0.1.0"
+description = "Validate ryuiki-biodiv draft bundles (schema + biodiversity rules)"
+license = "MPL-2.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "jsonschema>=4.26.0",
+    "pyyaml>=6.0.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.8.13,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]

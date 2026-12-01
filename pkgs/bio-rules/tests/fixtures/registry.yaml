@@ -1,0 +1,23 @@
+# Test registry: unlike sources/sources.yaml, gbif is approved here.
+sources:
+  - id: gbif
+    name: GBIF (test)
+    url: https://www.gbif.org/
+    license: per record
+    license_status: confirmed
+    distribution: derived
+    human_approved: true
+  - id: anemone-db
+    name: ANEMONE DB (test)
+    url: https://db.anemone.bio/
+    license: unknown
+    license_status: unconfirmed
+    distribution: link-only
+    human_approved: false
+  - id: dropped
+    name: Excluded source (test)
+    url: https://example.org/
+    license: unknown
+    license_status: unconfirmed
+    distribution: excluded
+    human_approved: false

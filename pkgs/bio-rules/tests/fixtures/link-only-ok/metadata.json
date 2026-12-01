@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1",
+  "name": "ws-bio-anemone-sagami-test",
+  "title": "相模川流域の環境DNA調査（リンク、テスト）",
+  "notes": "テスト用。出典：ANEMONE DB",
+  "extras": {
+    "watershed_ids": ["830307"],
+    "watershed_id_version": "v0",
+    "watershed_tagging": "mesh-overlap",
+    "source_url": "https://db.anemone.bio/",
+    "source_license": "未確認",
+    "credit": "出典：ANEMONE DB",
+    "retrieved_at": "2026-12-01T18:00:00+09:00",
+    "factory": "ryuiki-biodiv/0.1.0",
+    "bio_source_id": "anemone-db",
+    "bio_distribution": "link-only",
+    "bio_taxon_keys": ["1", "44", "204"],
+    "bio_taxon_backbone": "gbif-backbone@test",
+    "bio_basis_of_record": ["MATERIAL_SAMPLE"],
+    "bio_sampling_protocol": ["eDNA metabarcoding (MiFish)"],
+    "bio_event_date_range": "2017/2025",
+    "bio_location_precision": "mesh-10km",
+    "bio_sensitive_handling": "withheld-by-source",
+    "bio_mesh_datum": "JGD2011"
+  },
+  "resources": [{ "path": "process/README.md", "role": "process-record", "format": "md" }]
+}

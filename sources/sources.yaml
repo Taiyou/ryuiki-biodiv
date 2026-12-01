@@ -1,0 +1,87 @@
+# 出典台帳（生物多様性）
+#
+# distribution:
+#   derived    派生データとして登録してよい（人が確認済みのときだけ使える）
+#   link-only  メタデータだけ登録する（元データへのリンク）
+#   excluded   使わない
+#   undecided  まだ決めていない（link-only の束だけ作れる）
+# license_status:
+#   confirmed    規約の本文を人が読んで確認した
+#   unconfirmed  二次情報（報道発表・カタログ・説明資料）でしか確かめていない
+# human_approved: true にするのは人だけ。エージェントは変えない。
+#
+# 2026-12-01 時点。下の内容はすべて unconfirmed（Web検索で見た範囲）。
+
+sources:
+  - id: gbif
+    name: GBIF（地球規模生物多様性情報機構）出現記録
+    url: https://www.gbif.org/
+    license: 記録ごとに CC0 1.0 / CC BY 4.0 / CC BY-NC 4.0
+    license_status: unconfirmed
+    distribution: derived
+    human_approved: false
+    notes: >-
+      CC BY-NC の記録は除く（ryuiki-opendata の計画と同じ）。ダウンロードにはGBIFのアカウントが要り、
+      ダウンロードのDOIを引用する決まりがある。ryuiki-opendata の #32 でも相模川で試す予定。
+
+  - id: jibis-vegetation
+    name: 環境省 生物多様性センター 1/25,000 現存植生図
+    url: https://www.biodic.go.jp/
+    license: CC BY（e-Govデータカタログの記載）／政府標準利用規約
+    license_status: unconfirmed
+    distribution: undecided
+    human_approved: false
+    notes: >-
+      2023年度に全国整備が完了。流域で切り出しても32MBを超えやすい（ryuiki-opendata の計画の注意）。
+      データ項目ごとの条件は未確認。
+
+  - id: kiso-freshwater-fish-2022-25
+    name: 自然環境保全基礎調査 淡水魚類分布調査（2022–25年度）
+    url: https://www.env.go.jp/press/press_05633.html
+    license: 未確認
+    license_status: unconfirmed
+    distribution: undecided
+    human_approved: false
+    notes: >-
+      2026-10-05 に報告書を公開。GISデータとして配布されているか、分布の単位（メッシュの大きさ）は未確認。
+      希少種を含むので、位置の細かさに注意する。
+
+  - id: moni1000-inland-waters
+    name: モニタリングサイト1000 陸水域調査（湖沼・湿原）
+    url: https://www.biodic.go.jp/moni1000/findings/data
+    license: 独自の利用上の注意（データパッケージの文書）
+    license_status: unconfirmed
+    distribution: link-only
+    human_approved: false
+    notes: >-
+      絶滅危惧種・希少種の情報と詳しい緯度経度は保護情報としてデータファイルから除かれている。
+      再配布してよいかは未確認なので、確認までリンクだけにする。
+
+  - id: anemone-db
+    name: ANEMONE DB（環境DNAによる魚類の観測網）
+    url: https://db.anemone.bio/
+    license: 未確認（利用には登録が必要）
+    license_status: unconfirmed
+    distribution: link-only
+    human_approved: false
+    notes: ryuiki-opendata の企画書では「カタログへの登録元」。再配布の可否を確認するまでリンクだけにする。
+
+  - id: kasen-kankyo-db
+    name: 河川環境データベース（河川水辺の国勢調査）
+    url: https://www.nilim.go.jp/lab/fbg/ksnkankyo/
+    license: 未確認
+    license_status: unconfirmed
+    distribution: link-only
+    human_approved: false
+    notes: >-
+      主に一級水系の直轄区間。確認種のCSVとシェープファイルを配布し、希少種の位置は非公開。
+      利用規約を確認するまでリンクだけにする。
+
+  - id: ikimono-log
+    name: いきものログ（環境省）
+    url: https://ikilog.biodic.go.jp/
+    license: 未確認
+    license_status: unconfirmed
+    distribution: undecided
+    human_approved: false
+    notes: 市民・団体の観察記録。記録ごとの公開範囲と規約は未確認。
